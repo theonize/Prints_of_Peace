@@ -114,9 +114,9 @@ each cell carrying a content brief for phase 2.
 Decisions taken while building, beyond what the spec above fixed:
 
 - **Hash routing** rather than history routing, so the built site needs no server rewrite
-  rules and works from any subdirectory of any static host. It must be served over HTTP;
-  browsers refuse to load ES modules from `file://`, so opening `dist/index.html` directly
-  does not work.
+  rules and works under any subpath. Verified against a GitHub Pages style project path:
+  the build serves unchanged from `/Prints_of_Peace/`. (It does need HTTP — browsers refuse
+  ES modules from `file://` — which matters only if you were to open `dist/` off disk.)
 - **Seal marks** — each lens has an explicit `mark` glyph in the registry. Philosophical
   takes phi so it and Physical are not both a P.
 - **Citations** are written `[@key]`, rewritten to a `cite:` link, and rendered as a

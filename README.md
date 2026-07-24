@@ -17,9 +17,9 @@ npm run check:content   # every cell present, frontmatter agrees with its path
 ```
 
 The build is fully static and uses hash routing, so `dist/` works on any static host and
-from any subdirectory with no rewrite rules. It does need serving over HTTP — opening
-`dist/index.html` straight off the filesystem will not work, because browsers refuse to
-load ES modules from a `file://` origin.
+under any subpath — a GitHub Pages project site included — with no rewrite rules. It needs
+serving over HTTP; opening `dist/index.html` off the filesystem does not work, because
+browsers refuse ES modules from a `file://` origin.
 
 ## Layout
 
