@@ -131,6 +131,10 @@ Decisions taken while building, beyond what the spec above fixed:
   registries and flags briefs that drift from the phase-2 contract; `npm test` covers the
   frontmatter, segmentation, and citation rules with Node's built-in runner.
 - **Authoring guide** — `docs/CONTENT.md` is the contract phase 2 writes against.
+- **Deployment** — `.github/workflows/pages.yml` publishes to GitHub Pages on push to
+  `main`, gated on `check:content`, `test` and `build`. Pages must be switched to the
+  "GitHub Actions" source once by hand; the workflow cannot do it, because the
+  `enablement` option needs a personal access token rather than `GITHUB_TOKEN`.
 
 An adversarial review (independent reviewers across state, content pipeline, components,
 build and accessibility, each finding then handed to a skeptic told to refute it) raised 36

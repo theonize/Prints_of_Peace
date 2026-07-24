@@ -21,6 +21,20 @@ under any subpath — a GitHub Pages project site included — with no rewrite r
 serving over HTTP; opening `dist/index.html` off the filesystem does not work, because
 browsers refuse ES modules from a `file://` origin.
 
+## Deploying
+
+`.github/workflows/pages.yml` publishes to GitHub Pages on every push to `main`, and can
+be run by hand from the Actions tab. It gates the publish on `npm run check:content`,
+`npm test` and `npm run build`, so a malformed cell or a parsing regression stops the
+release rather than reaching readers.
+
+One-time setup on the repository: **Settings → Pages → Source → GitHub Actions**. Without
+it the build job passes and the deploy fails with "Get Pages site failed".
+
+No `base` change is needed for a project site — `base: './'` in `vite.config.js` resolves
+assets relative to wherever `index.html` lands, so the same build works at
+`user.github.io/Prints_of_Peace/`, at a custom domain, or anywhere else.
+
 ## Layout
 
 | Path | What lives there |
