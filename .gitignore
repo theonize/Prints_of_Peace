@@ -3,3 +3,7 @@ dist/
 .vite/
 *.local
 .DS_Store
+
+# Scratch left behind by tooling and agents
+.playwright-mcp/
+_*.mjs

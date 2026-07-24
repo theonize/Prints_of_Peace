@@ -6,7 +6,8 @@
   --paper-sunk: #ece5d6;
   --ink: #211e19;
   --ink-soft: #4d463b;
-  --ink-faint: #8a8172;
+  /* Muted, but still 4.5:1 against paper — captions and labels are read, not decoration. */
+  --ink-faint: #736b5d;
   --rule: #d9d0bd;
   --rule-soft: #e6ddcb;
   --accent: #7a6248;
