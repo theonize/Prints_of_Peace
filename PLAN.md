@@ -132,6 +132,14 @@ Decisions taken while building, beyond what the spec above fixed:
   frontmatter, segmentation, and citation rules with Node's built-in runner.
 - **Authoring guide** — `docs/CONTENT.md` is the contract phase 2 writes against.
 
+An adversarial review (independent reviewers across state, content pipeline, components,
+build and accessibility, each finding then handed to a skeptic told to refute it) raised 36
+findings; 12 survived and collapsed to seven real defects, all fixed. The lesson worth
+keeping: two of them were invisible from `npm run dev`, because StrictMode's double-invoked
+effects hid a broken citation anchor and caused a URL bug that production does not have.
+**Check reader-facing behaviour against `npm run build` and `npm run preview`, not only the
+dev server.**
+
 Known follow-up: all content is inlined into one JS bundle (610 kB, 196 kB gzipped, of
 which content is 185 kB). That is comfortable now. When phase-2 prose pushes content past
 roughly a megabyte, switch `content.js` to a non-eager glob and load per chapter.
