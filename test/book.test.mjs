@@ -6,6 +6,7 @@ import assert from 'node:assert/strict'
 
 import { parseFrontmatter } from '../src/book/frontmatter.js'
 import { collectCitations, linkCitations, segmentBody } from '../src/book/markdown.js'
+import { slugify } from '../src/book/slug.js'
 import { CHAPTERS } from '../src/book/chapters.js'
 import { LENSES, getLens, neighborsOf } from '../src/book/lenses.js'
 
@@ -59,6 +60,17 @@ test('citations: collected in order, deduplicated, code ignored', () => {
 test('citations: rewritten to links the renderer understands', () => {
   assert.equal(linkCitations('See [@wright2003].'), 'See [wright2003](cite:wright2003).')
   assert.equal(linkCitations('```\n[@wright2003]\n```'), '```\n[@wright2003]\n```')
+})
+
+test('citations: every key the grammar admits reaches its bibliography anchor', () => {
+  // The link target and the heading id must agree, whatever the writer typed.
+  const body = 'A [@wright2003] B [@N_T_Wright2003] C [@bauckham_2006] D [@aulen1931].'
+  for (const key of collectCitations(body)) {
+    assert.equal(slugify(key), slugify(key.toLowerCase()), `${key} slugifies stably`)
+    assert.match(slugify(key), /^[a-z0-9][a-z0-9-]*$/, `${key} produces a usable anchor`)
+  }
+  assert.equal(slugify('N_T_Wright2003'), 'n-t-wright2003')
+  assert.equal(slugify('## Bauckham2006 '), 'bauckham2006')
 })
 
 test('registries: slugs and lens keys are unique, neighbours resolve', () => {

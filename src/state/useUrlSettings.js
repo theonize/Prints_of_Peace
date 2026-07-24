@@ -15,6 +15,7 @@ export function useUrlSettings(active) {
   const [params, setParams] = useSearchParams()
   const { lens, depth, setLens, setDepth } = useBook()
   const lastWritten = useRef(null)
+  const lastSeen = useRef(null)
 
   useEffect(() => {
     if (!active) return
@@ -23,6 +24,14 @@ export function useUrlSettings(active) {
     const urlDepth = params.get('depth')
     const urlKey = `${urlLens}|${urlDepth}`
     const stateKey = `${lens}|${depth}`
+
+    // A replay of the same inputs decides nothing new. Without this, StrictMode's
+    // second invocation reads the same stale closure, takes the other branch, and
+    // overwrites a pasted link with the reader's sticky settings — a divergence
+    // that showed up only in development.
+    const seen = `${urlKey}>${stateKey}`
+    if (lastSeen.current === seen) return
+    lastSeen.current = seen
 
     if (urlKey === stateKey) {
       lastWritten.current = stateKey

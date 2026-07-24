@@ -16,8 +16,10 @@ npm test          # content pipeline tests
 npm run check:content   # every cell present, frontmatter agrees with its path
 ```
 
-The build is fully static and uses hash routing, so `dist/` works from a subdirectory,
-a plain file server, or a USB stick with no rewrite rules.
+The build is fully static and uses hash routing, so `dist/` works on any static host and
+from any subdirectory with no rewrite rules. It does need serving over HTTP — opening
+`dist/index.html` straight off the filesystem will not work, because browsers refuse to
+load ES modules from a `file://` origin.
 
 ## Layout
 

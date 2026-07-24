@@ -14,9 +14,20 @@ import { parseFrontmatter } from '../src/book/frontmatter.js'
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const contentRoot = join(root, 'content')
 
+const STATUSES = ['placeholder', 'draft', 'final']
+
 const problems = []
 const warnings = []
 let checked = 0
+
+/** Frontmatter every content file carries, whatever its kind. */
+function checkCommon(rel, meta, body) {
+  if (!STATUSES.includes(meta.status)) {
+    problems.push(`${rel}: status is "${meta.status}", expected ${STATUSES.join(' | ')}`)
+  }
+  if (!Array.isArray(meta.cites)) problems.push(`${rel}: cites must be a list, e.g. cites: []`)
+  if (!body.trim()) problems.push(`${rel}: empty body`)
+}
 
 function readDoc(relPath) {
   const full = join(contentRoot, relPath)
@@ -36,7 +47,7 @@ for (const chapter of CHAPTERS) {
     if (doc.meta.chapter !== chapter.slug) {
       problems.push(`${rel}: frontmatter chapter "${doc.meta.chapter}" should be "${chapter.slug}"`)
     }
-    if (!doc.body.trim()) problems.push(`${rel}: empty body`)
+    checkCommon(rel, doc.meta, doc.body)
     continue
   }
 
@@ -53,11 +64,7 @@ for (const chapter of CHAPTERS) {
       if (meta.chapter !== chapter.slug) problems.push(`${rel}: chapter is "${meta.chapter}", expected "${chapter.slug}"`)
       if (meta.lens !== lens) problems.push(`${rel}: lens is "${meta.lens}", expected "${lens}"`)
       if (meta.depth !== depth) problems.push(`${rel}: depth is "${meta.depth}", expected "${depth}"`)
-      if (!['placeholder', 'draft', 'final'].includes(meta.status)) {
-        problems.push(`${rel}: status is "${meta.status}", expected placeholder | draft | final`)
-      }
-      if (!Array.isArray(meta.cites)) problems.push(`${rel}: cites must be a list, e.g. cites: []`)
-      if (!body.trim()) problems.push(`${rel}: empty body`)
+      checkCommon(rel, meta, body)
 
       const sentences = body.split(/(?<=[.!?])\s+/).filter((s) => s.trim().length > 12)
       if (meta.status === 'placeholder' && (sentences.length < 2 || sentences.length > 6)) {

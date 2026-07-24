@@ -114,7 +114,9 @@ each cell carrying a content brief for phase 2.
 Decisions taken while building, beyond what the spec above fixed:
 
 - **Hash routing** rather than history routing, so the built site needs no server rewrite
-  rules — it works from a subdirectory or a plain file server.
+  rules and works from any subdirectory of any static host. It must be served over HTTP;
+  browsers refuse to load ES modules from `file://`, so opening `dist/index.html` directly
+  does not work.
 - **Seal marks** — each lens has an explicit `mark` glyph in the registry. Philosophical
   takes phi so it and Physical are not both a P.
 - **Citations** are written `[@key]`, rewritten to a `cite:` link, and rendered as a

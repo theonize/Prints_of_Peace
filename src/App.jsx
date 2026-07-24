@@ -7,8 +7,8 @@ import Chapter from './pages/Chapter.jsx'
 import Bibliography from './pages/Bibliography.jsx'
 import NotFound from './pages/NotFound.jsx'
 
-// Hash routing on purpose: the built book is a folder of static files that must
-// work from a subdirectory, a plain file server, or a USB stick, with no rewrites.
+// Hash routing on purpose: the built book is a folder of static files that must work
+// from any subdirectory of any static host, with no server rewrite rules.
 export default function App() {
   return (
     <BookProvider>

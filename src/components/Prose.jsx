@@ -3,19 +3,13 @@ import ReactMarkdown, { defaultUrlTransform } from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { Link } from 'react-router-dom'
 import { collectCitations, linkCitations, segmentBody } from '../book/markdown.js'
+import { slugify } from '../book/slug.js'
 import Callout from './Callout.jsx'
 
 // The renderer sanitises unknown protocols, which would swallow the `cite:` links
 // that carry citations. Let those through and sanitise everything else as usual.
 function urlTransform(url, key, node) {
   return url.startsWith('cite:') ? url : defaultUrlTransform(url, key, node)
-}
-
-export function slugify(text) {
-  return String(text)
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
 }
 
 function childText(children) {
@@ -38,8 +32,10 @@ export default function Prose({ body, widgets = {} }) {
   const citations = useMemo(() => collectCitations(body), [body])
 
   const components = useMemo(() => {
+    // `node` is react-markdown's mdast node. It is not a DOM attribute, and React
+    // would otherwise render it as node="[object Object]" on every heading.
     const headingWithId = (Tag) => {
-      const Heading = ({ children, ...rest }) => (
+      const Heading = ({ children, node, ...rest }) => (
         <Tag id={slugify(childText(children))} {...rest}>
           {children}
         </Tag>
@@ -51,12 +47,14 @@ export default function Prose({ body, widgets = {} }) {
     return {
       h2: headingWithId('h2'),
       h3: headingWithId('h3'),
-      a({ href = '', children, ...rest }) {
+      a({ href = '', children, node, ...rest }) {
         if (href.startsWith('cite:')) {
           const key = href.slice('cite:'.length)
           const number = citations.indexOf(key) + 1
+          // Both ends of the link go through slugify, so a key with capitals or
+          // underscores still lands on its heading.
           return (
-            <Link className="citation" to={`/bibliography#${key}`} title={key}>
+            <Link className="citation" to={`/bibliography#${slugify(key)}`} title={key}>
               <sup>{number > 0 ? number : '?'}</sup>
             </Link>
           )

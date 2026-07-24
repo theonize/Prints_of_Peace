@@ -24,9 +24,13 @@ export default function Layout() {
     document.documentElement.setAttribute('data-lens', lens)
   }, [lens])
 
+  // Turning to a new chapter starts at the top — but an anchored link, such as a
+  // citation into the bibliography, owns the scroll position. Without the guard
+  // this effect runs after the target page has scrolled and undoes it.
   useEffect(() => {
+    if (location.hash) return
     window.scrollTo({ top: 0 })
-  }, [location.pathname])
+  }, [location.pathname, location.hash])
 
   const cycleTheme = () => setTheme(THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length])
 
