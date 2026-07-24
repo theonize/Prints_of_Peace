@@ -5,7 +5,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 
 import { parseFrontmatter } from '../src/book/frontmatter.js'
-import { collectCitations, firstHeading, linkCitations, segmentBody } from '../src/book/markdown.js'
+import { collectCitations, linkCitations, segmentBody } from '../src/book/markdown.js'
 import { CHAPTERS } from '../src/book/chapters.js'
 import { LENSES, getLens, neighborsOf } from '../src/book/lenses.js'
 
@@ -59,11 +59,6 @@ test('citations: collected in order, deduplicated, code ignored', () => {
 test('citations: rewritten to links the renderer understands', () => {
   assert.equal(linkCitations('See [@wright2003].'), 'See [wright2003](cite:wright2003).')
   assert.equal(linkCitations('```\n[@wright2003]\n```'), '```\n[@wright2003]\n```')
-})
-
-test('firstHeading finds the opening heading', () => {
-  assert.equal(firstHeading('## Returning to the wax\n\nText'), 'Returning to the wax')
-  assert.equal(firstHeading('No headings here'), null)
 })
 
 test('registries: slugs and lens keys are unique, neighbours resolve', () => {

@@ -112,13 +112,14 @@ export function getBibliography() {
   return documents.get('bibliography.md') || null
 }
 
-/** Rough count of cells present, used by the phase-1 progress readout. */
+/** Progress readout for the colophon: chapter documents only, not the bibliography. */
 export function contentStats() {
-  let cells = 0
-  let placeholders = 0
+  let total = 0
+  let written = 0
   for (const doc of documents.values()) {
-    if (doc.meta.lens) cells += 1
-    if (doc.meta.status && doc.meta.status !== 'final') placeholders += 1
+    if (doc.path === 'bibliography.md') continue
+    total += 1
+    if (doc.meta.status === 'final') written += 1
   }
-  return { documents: documents.size, cells, placeholders }
+  return { total, written }
 }

@@ -99,9 +99,3 @@ function outsideFences(text) {
   chunks.push(current.join('\n'))
   return chunks
 }
-
-/** First heading in a body, used when a cell has no explicit title. */
-export function firstHeading(body) {
-  const match = String(body || '').match(/^#{1,3}\s+(.+)$/m)
-  return match ? match[1].trim() : null
-}

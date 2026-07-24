@@ -1,9 +1,13 @@
 import { useEffect } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useBook } from '../state/BookContext.jsx'
+import { contentStats } from '../book/content.js'
 
 const THEMES = ['auto', 'light', 'dark']
 const THEME_LABEL = { auto: 'Auto', light: 'Day', dark: 'Night' }
+
+// Fixed at build time along with the content itself.
+const stats = contentStats()
 
 export default function Layout() {
   const { theme, setTheme, lens } = useBook()
@@ -48,7 +52,8 @@ export default function Layout() {
 
       <footer className="colophon">
         <p>
-          Prints of Peace — an interactive book in progress. Phase one: the scaffold and the briefs.
+          Prints of Peace — an interactive book in progress. {stats.written} of {stats.total} chapters and cells
+          written.
         </p>
       </footer>
     </div>

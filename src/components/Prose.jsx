@@ -102,10 +102,14 @@ export default function Prose({ body, widgets = {} }) {
           )
         }
 
+        // Prose is held to a reading measure; widgets are not, so each run of
+        // markdown gets its own block to be narrowed.
         return (
-          <ReactMarkdown key={`m-${i}`} remarkPlugins={[remarkGfm]} components={components} urlTransform={urlTransform}>
-            {linkCitations(segment.text)}
-          </ReactMarkdown>
+          <div className="prose-block" key={`m-${i}`}>
+            <ReactMarkdown remarkPlugins={[remarkGfm]} components={components} urlTransform={urlTransform}>
+              {linkCitations(segment.text)}
+            </ReactMarkdown>
+          </div>
         )
       })}
     </div>

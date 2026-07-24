@@ -500,11 +500,18 @@
 
 /* ---- prose --------------------------------------------------------------- */
 
-.prose {
+.cell-title {
+  max-width: var(--measure);
+  margin-top: 0;
+}
+
+/* The measure belongs to the prose, not to the whole flow: widgets sit between
+   blocks of text and need the full page width. */
+.prose-block {
   max-width: var(--measure);
 }
 
-.chapter .prose > p:first-of-type::first-letter {
+.chapter .prose > .prose-block:first-of-type p:first-of-type::first-letter {
   float: left;
   font-size: 2.9em;
   line-height: 0.82;
@@ -811,7 +818,7 @@
   padding-top: 1rem;
 }
 
-.compare-column .prose {
+.compare-column .prose-block {
   max-width: none;
   font-size: 0.96rem;
 }

@@ -84,6 +84,7 @@ function RefractedBody({ chapter, lens, depth, setLens, setDepth }) {
               this chapter yet, so you are reading it at {getDepth(resolved.depth).label.toLowerCase()} depth.
             </p>
           )}
+          {resolved.doc.meta.title && <h2 className="cell-title">{resolved.doc.meta.title}</h2>}
           <Prose body={resolved.doc.body} widgets={WIDGETS} />
         </>
       ) : lensesHere.length === 0 ? (
