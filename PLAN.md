@@ -50,13 +50,59 @@ Matrix note: 8 narrative chapters × 7 lenses. Thin cells (e.g., Physical × The
 content/
   part1/01-one-seal.md            # linear chapters: single file
   part2/04-creation/
-    spiritual.simple.md
+    spiritual.intro.md
+    spiritual.core.md
     spiritual.deep.md
-    mental.simple.md
     ...                            # per-cell files: <lens>.<depth>.md
   part3/12-whole-print.md
 bibliography.md                    # shared; cells cite by key
 ```
+
+## Phase 1 Scaffold Spec (for the scaffold agent)
+
+### Routing
+- Hash or history routing, shareable URLs: `/chapter/<slug>?lens=<lens>&depth=<depth>`
+- Chapter slugs: `one-seal`, `lenses`, `story`, `creation`, `fracture`, `promise`, `incarnation`, `cross`, `resurrection`, `spirit-church`, `new-creation`, `whole-print`, `pressing-in`
+- Lens keys: `spiritual`, `mental`, `physical`, `emotional`, `philosophical`, `relational`, `historical`
+- Depth keys: `intro` | `core` | `deep` (3 levels)
+
+### Lens & depth behavior
+- **Sticky lens:** chosen lens persists across chapter navigation (and in localStorage) until changed.
+- **Sticky depth:** same. Defaults: lens from print-profile (ch. 2) if set, else `spiritual`; depth `core`.
+- **Missing/thin cell fallback:** if a cell file is absent, show the `core` depth of that lens; if the lens has no content for that chapter, show a brief "this print is faint here" note plus links to the two nearest lenses. Never a blank page.
+- Part I and Part III chapters are single-file, no lens/depth controls (controls hidden there).
+
+### Content cell schema
+One markdown file per Part II cell: `content/part2/<nn>-<slug>/<lens>.<depth>.md`
+
+```yaml
+---
+chapter: creation        # slug
+lens: physical
+depth: core              # intro | core | deep
+title: ""               # optional cell-level heading override
+cites: [wright2008, bauckham2006]   # keys into bibliography
+status: placeholder      # placeholder | draft | final
+---
+```
+
+Body: markdown. Inline citation syntax `[@wright2008]` → rendered as superscript link into the bibliography page. `bibliography.md` holds entries keyed `[^wright2008]:`-style or a simple `## wright2008` heading per entry — scaffold agent picks one and renders it; phase 2 fills entries.
+
+### Placeholder format (phase-2 contract)
+Every Part II cell file exists from day one with `status: placeholder` and a body containing a **content brief**: 2–4 sentences stating what this cell should cover (chapter theme × lens angle × depth). Phase-2 agent replaces body + flips status; app may badge non-final cells subtly in dev builds.
+
+### Interactive components (phase 1 builds these two; others deferred)
+- **PrintProfile** (ch. 2): reader rates/ranks the 7 lenses (simple drag-rank or 1–5 stars); result saved to localStorage; sets default lens.
+- **LensCompare** (ch. 12): side-by-side view of two user-chosen lenses for The Cross chapter, synchronized depth.
+- Reflection prompts: simple styled blockquote component (`> [!reflect]`-style marker in markdown), non-persistent.
+
+### Design direction
+Quiet, book-like, typography-first. Warm paper tones, generous margins, serif body. The lens switcher is the signature UI element — make it feel like turning a prism or pressing a seal, not a nav tab bar. Subtle per-lens accent color. Light/dark both. No dashboard chrome, no card grids.
+
+### Definition of done (phase 1)
+- `npm run dev` and `npm run build` work; static output deployable anywhere.
+- All 13 chapters navigable; all 8×7×3 = 168 Part II cells present as placeholder briefs.
+- Lens/depth sticky + URL-driven; fallbacks work; PrintProfile and LensCompare functional.
 
 ## Status
 
