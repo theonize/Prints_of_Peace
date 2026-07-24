@@ -1,2 +1,38 @@
-# Prints_of_Peace
-The many facets of the Gospel
+# Prints of Peace
+
+The many facets of the Gospel.
+
+An interactive book. Eight chapters of one story, each readable through seven prints —
+spiritual, mental, physical, emotional, philosophical, relational, historical — at three
+depths. One seal, many impressions.
+
+## Running it
+
+```bash
+npm install
+npm run dev       # read it locally
+npm run build     # static site in dist/, deployable anywhere
+npm test          # content pipeline tests
+npm run check:content   # every cell present, frontmatter agrees with its path
+```
+
+The build is fully static and uses hash routing, so `dist/` works from a subdirectory,
+a plain file server, or a USB stick with no rewrite rules.
+
+## Layout
+
+| Path | What lives there |
+| --- | --- |
+| `content/` | The book. Markdown, one file per linear chapter and per lens x depth cell. |
+| `src/book/` | Registries and the content pipeline: chapters, lenses, depths, frontmatter, markdown extensions. |
+| `src/components/` | The reading surface, including the lens switcher, depth dial, and the two interactive moments. |
+| `src/pages/` | Cover, contents, chapter, bibliography. |
+| `src/state/` | Sticky lens and depth, print profile, URL synchronisation. |
+| `docs/CONTENT.md` | How to write content. Read this before editing `content/`. |
+| `PLAN.md` | Decisions and phases. |
+
+## Status
+
+Phase one is complete: the scaffold, the machinery, and a brief in every one of the
+168 cells describing what belongs there. Phase two replaces those briefs with the
+book itself.

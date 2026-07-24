@@ -1,0 +1,876 @@
+/* The book itself: masthead, page, controls, and the small interactive moments. */
+
+.shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- masthead ------------------------------------------------------------ */
+
+.masthead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  padding: 1.4rem var(--gutter) 1.1rem;
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.wordmark {
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.wordmark-title {
+  font-size: 1.14rem;
+  letter-spacing: 0.03em;
+}
+
+.wordmark-sub {
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  font-family: var(--sans);
+  margin-top: 0.25rem;
+}
+
+.masthead-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.masthead-nav a {
+  text-decoration: none;
+  color: var(--ink-soft);
+  padding-bottom: 2px;
+  border-bottom: 1px solid transparent;
+}
+
+.masthead-nav a:hover,
+.masthead-nav a.active {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+
+.theme-toggle {
+  background: none;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 0.25rem 0.75rem;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+/* ---- page ---------------------------------------------------------------- */
+
+.page {
+  flex: 1;
+  width: 100%;
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: clamp(2rem, 6vw, 4.5rem) var(--gutter) 5rem;
+}
+
+.colophon {
+  border-top: 1px solid var(--rule-soft);
+  padding: 1.5rem var(--gutter) 2.5rem;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  color: var(--ink-faint);
+  text-align: center;
+}
+
+.colophon p {
+  margin: 0;
+}
+
+/* ---- cover --------------------------------------------------------------- */
+
+.cover {
+  max-width: 40rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.cover-eyebrow,
+.chapter-eyebrow,
+.cover-lens-line {
+  font-family: var(--sans);
+  font-size: 0.74rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.cover-title {
+  font-size: clamp(2.6rem, 1.8rem + 4vw, 4.4rem);
+  margin: 0.4em 0 0.15em;
+  letter-spacing: -0.02em;
+}
+
+.cover-subtitle {
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--ink-soft);
+  margin-bottom: 2.5rem;
+}
+
+.cover-title::after {
+  content: '';
+  display: block;
+  width: 3.2rem;
+  height: 1px;
+  background: var(--accent);
+  margin: 0.5em auto 0;
+}
+
+.cover-lede {
+  text-align: left;
+  max-width: var(--measure);
+  margin: 0 auto 2.5rem;
+}
+
+.cover-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 3.5rem;
+}
+
+.button {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.7rem 1.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+.button:hover {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+.button-quiet {
+  background: none;
+  border-color: var(--rule);
+  color: var(--ink-soft);
+}
+
+.button-quiet:hover {
+  background: none;
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.cover-lenses {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  text-align: left;
+  border-top: 1px solid var(--rule-soft);
+  padding-top: 2rem;
+}
+
+.cover-lenses li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--lens-accent, var(--rule));
+}
+
+.cover-lens-name {
+  font-size: 0.98rem;
+}
+
+/* ---- contents ------------------------------------------------------------ */
+
+.contents-lede {
+  max-width: var(--measure);
+  color: var(--ink-soft);
+}
+
+.contents-part {
+  margin-top: 3rem;
+}
+
+.contents-part h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.85rem;
+  margin-bottom: 0.2em;
+}
+
+.part-number {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.part-subtitle {
+  font-style: italic;
+  color: var(--ink-faint);
+  margin-bottom: 1.5rem;
+}
+
+.contents-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--rule-soft);
+}
+
+.contents-list li {
+  border-bottom: 1px solid var(--rule-soft);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.contents-list a {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 0.2rem 0.5rem;
+  padding: 1rem 0;
+  text-decoration: none;
+  flex: 1;
+}
+
+.contents-list a:hover .chapter-title {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.22em;
+}
+
+.chapter-number {
+  grid-row: span 2;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  color: var(--ink-faint);
+  padding-top: 0.35em;
+}
+
+.chapter-title {
+  font-size: 1.12rem;
+}
+
+.chapter-blurb {
+  color: var(--ink-faint);
+  font-size: 0.92rem;
+  font-style: italic;
+}
+
+.chapter-prints {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+
+.contents-list li.is-empty a {
+  opacity: 0.55;
+}
+
+/* ---- chapter ------------------------------------------------------------- */
+
+.chapter-head {
+  max-width: var(--measure);
+  margin-bottom: 2rem;
+}
+
+.chapter-eyebrow {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 0.8rem;
+}
+
+.chapter-part {
+  color: var(--rule);
+}
+
+.chapter-part::before {
+  content: '· ';
+}
+
+.chapter-blurb-lead {
+  font-style: italic;
+  color: var(--ink-soft);
+  font-size: 1.08rem;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 2rem;
+  padding: 1.4rem 0 1.6rem;
+  border-top: 1px solid var(--rule-soft);
+  border-bottom: 1px solid var(--rule-soft);
+  margin-bottom: 2.5rem;
+  position: sticky;
+  top: 0;
+  /* Translucent rather than solid: the page beneath has a faint gradient, and a
+     flat fill would read as a band laid over it. */
+  background: color-mix(in srgb, var(--paper) 86%, transparent);
+  backdrop-filter: blur(10px);
+  z-index: 5;
+}
+
+/* ---- the seals ----------------------------------------------------------- */
+
+.seal-row {
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.seal {
+  --seal-color: var(--lens-accent, var(--accent));
+  position: relative;
+  width: 2.9rem;
+  height: 2.9rem;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--rule);
+  background:
+    radial-gradient(circle at 34% 28%, color-mix(in srgb, var(--seal-color) 26%, transparent), transparent 62%),
+    var(--paper-raised);
+  box-shadow: 0 2px 5px var(--shadow-raise);
+  display: grid;
+  place-items: center;
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.seal:hover {
+  transform: translateY(-1px);
+  border-color: var(--seal-color);
+}
+
+.seal .seal-face {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  color: var(--seal-color);
+  opacity: 0.85;
+  transition: opacity 160ms ease;
+}
+
+.seal .seal-name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Pressed: the seal sinks into the paper and takes its colour. */
+.seal.is-pressed {
+  transform: translateY(1px);
+  border-color: var(--seal-color);
+  background:
+    radial-gradient(circle at 50% 55%, color-mix(in srgb, var(--seal-color) 42%, transparent), transparent 70%),
+    var(--paper-sunk);
+  box-shadow: inset 0 2px 6px var(--shadow-press), 0 0 0 3px color-mix(in srgb, var(--seal-color) 16%, transparent);
+}
+
+.seal.is-pressed .seal-face {
+  opacity: 1;
+}
+
+.seal.is-faint {
+  opacity: 0.42;
+}
+
+.lens-caption {
+  margin: 0.85rem 0 0;
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-size: 0.95rem;
+}
+
+.lens-caption-line {
+  font-family: var(--sans);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+/* ---- the depth dial ------------------------------------------------------ */
+
+.depth-dial {
+  position: relative;
+  display: flex;
+  gap: 1.4rem;
+  padding-top: 0.6rem;
+  /* Labels are wider than their dots; keep the outer two off the page edge. */
+  padding-inline: 1rem;
+}
+
+.depth-rail {
+  position: absolute;
+  top: 1.02rem;
+  left: 1.45rem;
+  right: 1.45rem;
+  height: 1px;
+  background: var(--rule);
+}
+
+.notch {
+  position: relative;
+  background: none;
+  border: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--ink-faint);
+}
+
+.notch-mark {
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 50%;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.notch-label {
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.notch:hover .notch-mark {
+  border-color: var(--lens-accent, var(--accent));
+}
+
+.notch.is-set {
+  color: var(--ink);
+}
+
+.notch.is-set .notch-mark {
+  background: var(--lens-accent, var(--accent));
+  border-color: var(--lens-accent, var(--accent));
+  transform: scale(1.1);
+}
+
+.notch.is-faint {
+  opacity: 0.4;
+}
+
+/* ---- prose --------------------------------------------------------------- */
+
+.prose {
+  max-width: var(--measure);
+}
+
+.chapter .prose > p:first-of-type::first-letter {
+  float: left;
+  font-size: 2.9em;
+  line-height: 0.82;
+  padding: 0.06em 0.09em 0 0;
+  color: var(--lens-accent, var(--accent));
+}
+
+.prose blockquote {
+  border-left: 2px solid var(--rule);
+  padding-left: 1.15rem;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.prose table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.94rem;
+}
+
+.prose th,
+.prose td {
+  border-bottom: 1px solid var(--rule-soft);
+  text-align: left;
+  padding: 0.5rem 0.6rem 0.5rem 0;
+}
+
+.citation {
+  text-decoration: none;
+  color: var(--lens-accent, var(--accent));
+  font-family: var(--sans);
+}
+
+.citation sup {
+  font-size: 0.68em;
+  padding: 0 0.12em;
+}
+
+.widget-missing {
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  color: var(--ink-faint);
+}
+
+/* ---- callouts ------------------------------------------------------------ */
+
+.callout {
+  max-width: var(--measure);
+  margin: 2rem 0;
+  padding: 1.1rem 1.3rem;
+  border-left: 2px solid var(--lens-accent, var(--accent));
+  background: var(--paper-raised);
+  border-radius: 0 4px 4px 0;
+}
+
+.callout-label {
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin: 0 0 0.5rem;
+}
+
+.callout-body > :last-child {
+  margin-bottom: 0;
+}
+
+/* ---- status, fallbacks --------------------------------------------------- */
+
+.status-note {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+  max-width: var(--measure);
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  color: var(--ink-faint);
+  margin-bottom: 1.6rem;
+}
+
+.status-chip {
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 0.1rem 0.6rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.fallback-note,
+.compare-note {
+  max-width: var(--measure);
+  font-family: var(--sans);
+  font-size: 0.84rem;
+  color: var(--ink-faint);
+  border-left: 2px solid var(--rule);
+  padding-left: 0.9rem;
+}
+
+.faint-print,
+.not-written,
+.not-found {
+  max-width: var(--measure);
+  padding: 2rem 0;
+}
+
+.faint-mark {
+  font-size: 2.2rem;
+  color: var(--rule);
+  margin: 0 0 0.5rem;
+}
+
+.faint-suggestions {
+  font-family: var(--sans);
+  font-size: 0.86rem;
+}
+
+/* ---- chapter nav --------------------------------------------------------- */
+
+.chapter-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-top: 4rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule-soft);
+}
+
+.chapter-nav-side {
+  flex: 1;
+}
+
+.chapter-nav-side.is-right {
+  text-align: right;
+}
+
+.chapter-nav a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  text-decoration: none;
+}
+
+.nav-dir {
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.nav-title {
+  font-size: 1.02rem;
+}
+
+.chapter-nav a:hover .nav-title {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.22em;
+}
+
+/* ---- print profile ------------------------------------------------------- */
+
+.print-profile {
+  max-width: 44rem;
+  margin: 2.5rem 0;
+  padding: 1.8rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--paper-raised);
+}
+
+.print-profile h3 {
+  margin-top: 0;
+}
+
+.profile-lede {
+  color: var(--ink-soft);
+  max-width: var(--measure);
+}
+
+.profile-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0;
+}
+
+.profile-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--rule-soft);
+}
+
+.profile-lens {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  flex: 1 1 18rem;
+}
+
+.profile-lens-name {
+  font-size: 1.02rem;
+}
+
+.profile-lens-blurb {
+  font-size: 0.88rem;
+  color: var(--ink-faint);
+}
+
+.profile-scale {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.profile-dot {
+  width: 1.05rem;
+  height: 1.05rem;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  transition: background 140ms ease, border-color 140ms ease;
+}
+
+.profile-dot:hover {
+  border-color: var(--lens-accent, var(--accent));
+}
+
+.profile-dot.is-filled {
+  background: var(--lens-accent, var(--accent));
+  border-color: var(--lens-accent, var(--accent));
+}
+
+.profile-result {
+  border-top: 1px solid var(--rule-soft);
+  padding-top: 1.2rem;
+}
+
+.profile-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.profile-empty {
+  color: var(--ink-faint);
+  font-style: italic;
+  margin: 0;
+}
+
+/* ---- lens compare -------------------------------------------------------- */
+
+.lens-compare {
+  margin: 2.5rem 0;
+}
+
+.compare-controls {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.compare-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.compare-field > span {
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.compare-field select,
+.compare-head select {
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 0.4rem 0.6rem;
+}
+
+.compare-grid {
+  display: grid;
+  gap: 2.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+  margin-top: 1.5rem;
+}
+
+.compare-column {
+  border-top: 3px solid var(--lens-accent, var(--rule));
+  padding-top: 1rem;
+}
+
+.compare-column .prose {
+  max-width: none;
+  font-size: 0.96rem;
+}
+
+.compare-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.compare-line {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin: 0;
+}
+
+.compare-more {
+  font-family: var(--sans);
+  font-size: 0.84rem;
+  margin-top: 1.5rem;
+}
+
+/* ---- bibliography -------------------------------------------------------- */
+
+.bibliography .prose h2 {
+  font-size: 1.05rem;
+  font-family: var(--sans);
+  letter-spacing: 0.06em;
+  color: var(--ink-faint);
+  margin-bottom: 0.2em;
+  scroll-margin-top: 2rem;
+}
+
+.bibliography .prose h2 + p {
+  margin-bottom: 1.8em;
+}
+
+/* Narrow enough that the seals wrap onto a second row: the control bar is now too
+   tall to pin without eating the page, so let it scroll away. */
+@media (max-width: 48rem) {
+  .controls {
+    position: static;
+    backdrop-filter: none;
+  }
+
+  .depth-dial {
+    padding-inline: 0;
+  }
+
+  .depth-rail {
+    left: 0.45rem;
+    right: 0.45rem;
+  }
+
+  .compare-controls {
+    gap: 1.25rem;
+  }
+}

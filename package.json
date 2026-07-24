@@ -1,0 +1,25 @@
+{
+  "name": "prints-of-peace",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "An interactive book: the gospel refracted through seven lenses",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test \"test/**/*.test.mjs\"",
+    "check:content": "node scripts/check-content.mjs"
+  },
+  "dependencies": {
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "react-markdown": "^10.1.0",
+    "react-router-dom": "^7.18.1",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.0.4",
+    "vite": "^8.1.5"
+  }
+}

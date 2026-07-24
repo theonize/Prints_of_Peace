@@ -1,0 +1,85 @@
+/* One muted accent per print. Set on <html> so the whole page shifts with the
+   reader's lens, and on individual elements that need to show a different print
+   than the one being read (the seal row, the compare columns, the cover list). */
+
+[data-lens='spiritual'] {
+  --lens-accent: #6b5b95;
+}
+[data-lens='mental'] {
+  --lens-accent: #3f6795;
+}
+[data-lens='physical'] {
+  --lens-accent: #a95b32;
+}
+[data-lens='emotional'] {
+  --lens-accent: #a8485d;
+}
+[data-lens='philosophical'] {
+  --lens-accent: #5f7350;
+}
+[data-lens='relational'] {
+  --lens-accent: #a2761f;
+}
+[data-lens='historical'] {
+  --lens-accent: #6f5a44;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) [data-lens='spiritual'],
+  :root:not([data-theme='light'])[data-lens='spiritual'] {
+    --lens-accent: #a99bd4;
+  }
+  :root:not([data-theme='light']) [data-lens='mental'],
+  :root:not([data-theme='light'])[data-lens='mental'] {
+    --lens-accent: #8fb3dd;
+  }
+  :root:not([data-theme='light']) [data-lens='physical'],
+  :root:not([data-theme='light'])[data-lens='physical'] {
+    --lens-accent: #dd9668;
+  }
+  :root:not([data-theme='light']) [data-lens='emotional'],
+  :root:not([data-theme='light'])[data-lens='emotional'] {
+    --lens-accent: #e08d9f;
+  }
+  :root:not([data-theme='light']) [data-lens='philosophical'],
+  :root:not([data-theme='light'])[data-lens='philosophical'] {
+    --lens-accent: #a2c08d;
+  }
+  :root:not([data-theme='light']) [data-lens='relational'],
+  :root:not([data-theme='light'])[data-lens='relational'] {
+    --lens-accent: #dcb56c;
+  }
+  :root:not([data-theme='light']) [data-lens='historical'],
+  :root:not([data-theme='light'])[data-lens='historical'] {
+    --lens-accent: #c0a78d;
+  }
+}
+
+:root[data-theme='dark'] [data-lens='spiritual'],
+:root[data-theme='dark'][data-lens='spiritual'] {
+  --lens-accent: #a99bd4;
+}
+:root[data-theme='dark'] [data-lens='mental'],
+:root[data-theme='dark'][data-lens='mental'] {
+  --lens-accent: #8fb3dd;
+}
+:root[data-theme='dark'] [data-lens='physical'],
+:root[data-theme='dark'][data-lens='physical'] {
+  --lens-accent: #dd9668;
+}
+:root[data-theme='dark'] [data-lens='emotional'],
+:root[data-theme='dark'][data-lens='emotional'] {
+  --lens-accent: #e08d9f;
+}
+:root[data-theme='dark'] [data-lens='philosophical'],
+:root[data-theme='dark'][data-lens='philosophical'] {
+  --lens-accent: #a2c08d;
+}
+:root[data-theme='dark'] [data-lens='relational'],
+:root[data-theme='dark'][data-lens='relational'] {
+  --lens-accent: #dcb56c;
+}
+:root[data-theme='dark'] [data-lens='historical'],
+:root[data-theme='dark'][data-lens='historical'] {
+  --lens-accent: #c0a78d;
+}

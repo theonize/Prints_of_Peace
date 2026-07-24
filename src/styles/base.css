@@ -1,0 +1,164 @@
+/* Paper, ink, and the measure of a line. Everything else is built on these. */
+
+:root {
+  --paper: #f4efe4;
+  --paper-raised: #fbf7ef;
+  --paper-sunk: #ece5d6;
+  --ink: #211e19;
+  --ink-soft: #4d463b;
+  --ink-faint: #8a8172;
+  --rule: #d9d0bd;
+  --rule-soft: #e6ddcb;
+  --accent: #7a6248;
+  --accent-soft: rgba(122, 98, 72, 0.14);
+  --shadow-press: rgba(33, 30, 25, 0.22);
+  --shadow-raise: rgba(33, 30, 25, 0.12);
+
+  --serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, 'Times New Roman', serif;
+  --sans: ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+  --measure: 34rem;
+  --gutter: clamp(1.25rem, 5vw, 3.5rem);
+
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --paper: #15130f;
+    --paper-raised: #1d1a15;
+    --paper-sunk: #100e0b;
+    --ink: #e9e2d4;
+    --ink-soft: #bdb4a2;
+    --ink-faint: #877e6e;
+    --rule: #332e26;
+    --rule-soft: #262119;
+    --accent: #c8ab86;
+    --accent-soft: rgba(200, 171, 134, 0.16);
+    --shadow-press: rgba(0, 0, 0, 0.55);
+    --shadow-raise: rgba(0, 0, 0, 0.4);
+  }
+}
+
+:root[data-theme='dark'] {
+  --paper: #15130f;
+  --paper-raised: #1d1a15;
+  --paper-sunk: #100e0b;
+  --ink: #e9e2d4;
+  --ink-soft: #bdb4a2;
+  --ink-faint: #877e6e;
+  --rule: #332e26;
+  --rule-soft: #262119;
+  --accent: #c8ab86;
+  --accent-soft: rgba(200, 171, 134, 0.16);
+  --shadow-press: rgba(0, 0, 0, 0.55);
+  --shadow-raise: rgba(0, 0, 0, 0.4);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  /* A faint tooth to the paper, so large fields of colour are never quite flat. */
+  background-image: radial-gradient(circle at 20% 15%, var(--paper-raised) 0%, transparent 55%),
+    radial-gradient(circle at 82% 70%, var(--paper-raised) 0%, transparent 48%);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(1.02rem, 0.98rem + 0.25vw, 1.18rem);
+  line-height: 1.68;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.012em;
+  margin: 2.4em 0 0.6em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(1.9rem, 1.5rem + 2vw, 2.9rem);
+  margin-top: 0;
+}
+
+h2 {
+  font-size: clamp(1.35rem, 1.2rem + 0.8vw, 1.75rem);
+}
+
+h3 {
+  font-size: 1.16rem;
+}
+
+p,
+ul,
+ol,
+blockquote {
+  margin: 0 0 1.15em;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: from-font;
+}
+
+a:hover {
+  text-decoration-color: var(--accent);
+}
+
+button,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 2.5em 0;
+}
+
+code {
+  font-family: ui-monospace, 'Cascadia Code', 'Consolas', monospace;
+  font-size: 0.9em;
+  background: var(--paper-sunk);
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

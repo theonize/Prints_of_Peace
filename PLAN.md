@@ -104,8 +104,38 @@ Quiet, book-like, typography-first. Warm paper tones, generous margins, serif bo
 - All 13 chapters navigable; all 8×7×3 = 168 Part II cells present as placeholder briefs.
 - Lens/depth sticky + URL-driven; fallbacks work; PrintProfile and LensCompare functional.
 
+## Phase 1 outcome
+
+Built and verified. `npm run dev`, `npm run build`, `npm test`, and `npm run check:content`
+all pass; the production build serves from a relative base, so `dist/` deploys anywhere.
+All 168 Part II cells, the five linear chapters, and a 20-entry seed bibliography exist,
+each cell carrying a content brief for phase 2.
+
+Decisions taken while building, beyond what the spec above fixed:
+
+- **Hash routing** rather than history routing, so the built site needs no server rewrite
+  rules — it works from a subdirectory or a plain file server.
+- **Seal marks** — each lens has an explicit `mark` glyph in the registry. Philosophical
+  takes phi so it and Physical are not both a P.
+- **Citations** are written `[@key]`, rewritten to a `cite:` link, and rendered as a
+  numbered superscript into `bibliography.md`, whose entries are `## key` headings.
+  The renderer's URL sanitiser is given an explicit exception for that one scheme.
+- **Fallback ladder** — asked-for cell, then `core` of the same lens, then any depth of
+  that lens, then the "this print is faint here" page with the two nearest lenses.
+  Both fallback steps were tested by removing cells and restoring them.
+- **Status chips** — `placeholder` and `draft` cells are labelled quietly in all builds,
+  not only in dev. A reader should never mistake a brief for the chapter.
+- **Verification** — `scripts/check-content.mjs` checks every expected file against the
+  registries and flags briefs that drift from the phase-2 contract; `npm test` covers the
+  frontmatter, segmentation, and citation rules with Node's built-in runner.
+- **Authoring guide** — `docs/CONTENT.md` is the contract phase 2 writes against.
+
+Known follow-up: all content is inlined into one JS bundle (610 kB, 196 kB gzipped, of
+which content is 185 kB). That is comfortable now. When phase-2 prose pushes content past
+roughly a megabyte, switch `content.js` to a non-eager glob and load per chapter.
+
 ## Status
 
 - [x] Concept, audience, interactivity, lenses, TOC, stack decided
-- [ ] App scaffold with placeholders (phase 1)
+- [x] App scaffold with placeholders (phase 1)
 - [ ] Polished content + bibliography (phase 2)
