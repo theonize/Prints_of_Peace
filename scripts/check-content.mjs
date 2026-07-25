@@ -10,6 +10,7 @@ import { CHAPTERS } from '../src/book/chapters.js'
 import { LENS_KEYS } from '../src/book/lenses.js'
 import { DEPTH_KEYS } from '../src/book/depths.js'
 import { parseFrontmatter } from '../src/book/frontmatter.js'
+import { collectCitations } from '../src/book/markdown.js'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const contentRoot = join(root, 'content')
@@ -20,6 +21,14 @@ const problems = []
 const warnings = []
 let checked = 0
 
+// Keys the bibliography actually defines, so a citation cannot point at nothing.
+const bibliographySource = existsSync(join(contentRoot, 'bibliography.md'))
+  ? readFileSync(join(contentRoot, 'bibliography.md'), 'utf8')
+  : ''
+const bibliographyKeys = new Set(
+  [...bibliographySource.matchAll(/^##\s+([A-Za-z][A-Za-z0-9_-]*)\s*$/gm)].map((m) => m[1]),
+)
+
 /** Frontmatter every content file carries, whatever its kind. */
 function checkCommon(rel, meta, body) {
   if (!STATUSES.includes(meta.status)) {
@@ -27,6 +36,19 @@ function checkCommon(rel, meta, body) {
   }
   if (!Array.isArray(meta.cites)) problems.push(`${rel}: cites must be a list, e.g. cites: []`)
   if (!body.trim()) problems.push(`${rel}: empty body`)
+
+  // Written prose must cite honestly: every [@key] resolves to a bibliography
+  // entry and is declared in the frontmatter; a declared key that never appears
+  // in the body is only a warning.
+  if (meta.status === 'placeholder' || !Array.isArray(meta.cites)) return
+  const used = collectCitations(body)
+  for (const key of used) {
+    if (!bibliographyKeys.has(key)) problems.push(`${rel}: [@${key}] has no bibliography entry`)
+    if (!meta.cites.includes(key)) problems.push(`${rel}: [@${key}] is missing from cites:`)
+  }
+  for (const key of meta.cites) {
+    if (!used.includes(key)) warnings.push(`${rel}: cites ${key} but never uses [@${key}]`)
+  }
 }
 
 function readDoc(relPath) {

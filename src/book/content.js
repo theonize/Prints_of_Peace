@@ -119,7 +119,9 @@ export function contentStats() {
   for (const doc of documents.values()) {
     if (doc.path === 'bibliography.md') continue
     total += 1
-    if (doc.meta.status === 'final') written += 1
+    // Drafts count as written — the prose exists; the per-page chip already
+    // tells the reader how settled it is.
+    if (doc.meta.status !== 'placeholder') written += 1
   }
   return { total, written }
 }
