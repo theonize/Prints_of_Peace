@@ -148,8 +148,49 @@ Known follow-up: all content is inlined into one JS bundle (610 kB, 196 kB gzipp
 which content is 185 kB). That is comfortable now. When phase-2 prose pushes content past
 roughly a megabyte, switch `content.js` to a non-eager glob and load per chapter.
 
+## Phase 2 — where we left off (2026-07-25)
+
+The prose is being written by a workflow of 62 agents: one bibliography curator, then 56
+cell-writers (one per chapter × lens, writing all three depths) and 5 linear-chapter
+writers, every one citing only keys from the curated bibliography. The first flight hit
+the session usage limit partway (resets 10:50am America/Chicago) and was committed as it
+stood (969d05b).
+
+**Done** — the 90-entry bibliography; all 42 cells of Creation and The Fracture; The
+Promise except the historical core/deep; parts of Incarnation; three Cross intros.
+77 of 173 documents are drafts; 96 are still briefs. Everything on disk passes
+`check:content` including the citation gate, and the build is green.
+
+**To resume the writing**, re-invoke the same workflow run — completed writers replay
+from cache, the 42 interrupted ones re-run live (partially-written cells get fully
+rewritten by their writer, which is correct):
+
+    Workflow({
+      scriptPath: "C:\\Users\\finge\\.claude\\projects\\C--writ-church-Prints-of-Peace\\c3214f94-8e1b-4b18-bd59-248b7fab2945\\workflows\\scripts\\prints-of-peace-prose-wf_2481f15f-d75.js",
+      resumeFromRunId: "wf_2481f15f-d75"
+    })
+
+The script itself is preserved in-repo at `docs/phase2-prose-workflow.js`. If the session
+directory above is gone, launch it fresh from that copy — writers are idempotent per cell,
+so re-running completed cells merely rewrites them; to avoid even that, delete the
+already-drafted units from the `CHAPTERS`/`LENSES` cross product (or the `LINEAR` list)
+before relaunching. The list of still-unwritten units is exactly the set of files whose
+frontmatter still reads `status: placeholder`.
+
+**After the writing completes**: run `check:content` + `npm test` + `npm run build`,
+spot-check pages against `npm run preview` (not the dev server — see the StrictMode
+lesson above), then run the audit pass (one auditor per lens reading its 24 cells for
+arc/repetition/lens-drift, plus one for the five linear chapters), then commit.
+
+**Bundle note**: at 45% written the bundle is already 1.07 MB (372 kB gzipped). The
+lazy-loading switch in "Known follow-up" below should happen once the writing finishes.
+
 ## Status
 
 - [x] Concept, audience, interactivity, lenses, TOC, stack decided
 - [x] App scaffold with placeholders (phase 1)
-- [ ] Polished content + bibliography (phase 2)
+- [x] Bibliography (90 entries, curated)
+- [~] Polished content: 77/173 documents drafted (phase 2, in flight — see above)
+- [ ] Lens-arc audit pass over the finished prose
+- [ ] Lazy per-chapter content loading (bundle past 1 MB)
+- [ ] User review: flip approved cells from draft to final
